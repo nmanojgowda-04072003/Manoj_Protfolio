@@ -1,5 +1,6 @@
-import Link from "next/link";
 import { navItems, profile } from "@/lib/site-data";
+
+import Link from "next/link";
 
 export function Footer() {
   return (
@@ -23,7 +24,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="footer-note"><span>© {new Date().getFullYear()} {profile.name}</span><span>Built with Next.js</span></div>
+      <div className="footer-note"><span>© {new Date().getFullYear()} {profile.name}</span></div>
     </footer>
   );
 }

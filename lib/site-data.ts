@@ -1,15 +1,11 @@
 /**
- * ──────────────────────────────────────────────────────────────
- *  EDIT THIS FILE to update your portfolio. No component changes needed.
- * ──────────────────────────────────────────────────────────────
+ * EDIT THIS FILE to update your portfolio. No component changes needed.
  *
- *  PHOTO:    drop a file named  profile.jpg  (or .png / .webp) into /public
- *            and set `photo` below. If the file is missing, a clean monogram
- *            avatar is shown instead, so the site looks good either way.
- *
- *  PROJECTS: add an object to `projects`. `liveUrl` shows "Live preview" +
- *            "Visit site". `repoUrl` shows "Code". `image` is an optional
- *            screenshot in /public (e.g. "/projects/my-app.png").
+ * PHOTO:    set `photo` in `profile` to a file in /public (transparent PNG works best).
+ *           If the file is missing, a profile card is shown instead.
+ * PROJECTS: add an object to `projects`. `liveUrl` shows a "Visit website" button,
+ *           `repoUrl` shows a "Code" button, `image` is an optional screenshot in /public.
+ * HOME:     `profile.stack` = the changing words in the headline, `stats` = the number row.
  */
 
 export const profile = {
@@ -17,8 +13,16 @@ export const profile = {
   initials: "MG",
   role: "Software Development Engineer",
   location: "Bengaluru, India",
-  headline: "I build dependable full-stack products.",
-  stack: ["React", "TypeScript", "Node.js", "PostgreSQL"],
+  stack: [
+  "React.js",
+  "TypeScript",
+  "JavaScript",
+  "Node.js",
+  "Express.js",
+  "PostgreSQL",
+  "REST APIs",
+  "WebSockets"
+],
   intro: "React frontends, Node.js services and real-time systems, from architecture to deployment.",
   available: "Open to new opportunities",
   photo: "/profile-cutout.png", // transparent-background portrait in /public
@@ -36,10 +40,9 @@ export type Project = {
   description: string;
   highlights: string[];
   tags: string[];
-  liveUrl?: string; // enables "Live preview" + "Visit site"
+  liveUrl?: string; // shows a "Visit website" button
   repoUrl?: string; // enables "Code"
   image?: string; // optional screenshot in /public
-  featured?: boolean;
 };
 
 export const projects: Project[] = [
@@ -58,7 +61,6 @@ export const projects: Project[] = [
     tags: ["React.js", "Node.js", "Express.js", "WebSockets", "JWT", "PostgreSQL"],
     liveUrl: "https://app.nyaytech.com/login",
     // repoUrl: "https://github.com/you/repo",
-    featured: true,
   },
   {
     slug: "sams-sigma",
@@ -73,16 +75,30 @@ export const projects: Project[] = [
       "Resume-reported 98% Lighthouse performance improvement",
     ],
     tags: ["React.js", "TypeScript", "Redux", "Tailwind CSS", "Lighthouse"],
-    featured: true,
+    liveUrl: "https://sams-sigma.com/app/login",
+  },
+  {
+    slug: "pentagon-space",
+    title: "Full Stack Java Applications",
+    kicker: "Internship work · Pentagon Space",
+    period: "Oct 2024 – Mar 2025",
+    description:
+      "Full-stack applications built with Java and MySQL with responsive React interfaces, delivered in Agile sprints alongside cross-functional teams.",
+    highlights: [
+      "Contributed to a 35% improvement in system performance",
+      "Optimized SQL queries for faster responses",
+      "Built responsive interfaces with React.js, HTML, CSS and JavaScript",
+    ],
+    tags: ["Java", "MySQL", "React.js", "JavaScript", "SQL"],
   },
   // ➜ Add more projects by copying a block above.
 ];
 
 export const stats = [
-  { value: "98%", label: "Lighthouse performance gain*" },
-  { value: "6", label: "Core product workflows shipped" },
-  { value: "2", label: "Developers mentored" },
-  { value: "2+", label: "Production products" },
+  { value: "98%", label: "Lighthouse performance improvement, SAMS Sigma" },
+  { value: "2+", label: "Years of professional experience" },
+  { value: "2", label: "Production-grade products delivered and live" },
+  { value: "2", label: "Interns mentored and code-reviewed" },
 ];
 
 export const experience = [

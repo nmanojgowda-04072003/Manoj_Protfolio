@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Avatar } from "@/components/home/avatar";
+import { RotatingHeadline } from "@/components/home/rotating-headline";
 import { ProjectList } from "@/components/projects/project-list";
 import { createMetadata } from "@/lib/metadata";
 import { experience, profile, projects, skillGroups, stats } from "@/lib/site-data";
@@ -21,7 +22,7 @@ export default function HomePage() {
       <section className="hero">
         <div>
           <p className="eyebrow">Hello, I’m {profile.name.split(" ")[0]}</p>
-          <h1 className="h1">{profile.headline}</h1>
+          <RotatingHeadline lead={`${profile.role} focused on`} words={profile.stack} />
           <p className="lead">{profile.intro}</p>
           <div className="hero-actions">
             <Link className="btn btn-primary" href="/contact"><Mail size={16} /> Contact</Link>
@@ -35,7 +36,7 @@ export default function HomePage() {
         <div className="hero-visual"><Avatar /></div>
       </section>
 
-      <section className="stats" aria-label="Highlights">
+      <section className="stats" aria-label="Highlights" style={{ ["--cols" as string]: stats.length }}>
         {stats.map((s) => <div className="stat" key={s.label}><b>{s.value}</b><span>{s.label}</span></div>)}
       </section>
 
@@ -83,7 +84,6 @@ export default function HomePage() {
           <Link href="/contact" className="btn btn-primary">Get in touch <ArrowRight size={16} /></Link>
         </div>
       </section>
-      <p className="fine">*Resume-reported result for the SAMS Sigma migration.</p>
     </main>
   );
 }

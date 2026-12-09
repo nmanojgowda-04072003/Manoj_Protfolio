@@ -156,14 +156,6 @@ a.card:hover { border-color: var(--line-strong); transform: translateY(-3px); bo
 .check-list li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 10px; height: 6px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg) translateY(-50%); }
 .project-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 
-/* Preview modal */
-.modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(4px); }
-.modal-card { width: min(1200px, 100%); height: min(780px, 100%); display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 18px; overflow: hidden; }
-.modal-head { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
-.modal-head .muted { flex: 1; font-size: 0.82rem; }
-.modal-card iframe { flex: 1; border: 0; background: #fff; width: 100%; }
-.modal-note { padding: 8px 16px; font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--line); }
-
 /* ───────── Timeline / experience ───────── */
 .timeline { display: grid; gap: 20px; }
 .job { display: grid; grid-template-columns: 220px 1fr; gap: 40px; }
@@ -214,8 +206,6 @@ a.card:hover { border-color: var(--line-strong); transform: translateY(-3px); bo
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .section-head { flex-direction: column; align-items: flex-start; }
   .footer-inner { grid-template-columns: 1fr; }
-  .modal { padding: 0; }
-  .modal-card { border-radius: 0; height: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
@@ -329,17 +319,34 @@ html.dark .backdrop { opacity: .5; }
 .about-hero .hero-visual { padding-top: 8px; }
 @media (max-width: 900px) { .about-hero { gap: 32px; } .about-hero .hero-visual { order: 1; padding-top: 0; } }
 
-/* ───────── Sketch portrait: framed like a paper print so it blends with the artwork ───────── */
-.avatar:has(.avatar-img) { background: #f3f2ef; border: 10px solid #f8f7f4; outline: 1px solid rgba(20, 20, 20, 0.14); box-shadow: 0 30px 60px -30px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.08); }
-.avatar:has(.avatar-img)::after { display: none; }
-.avatar-img { object-fit: cover; object-position: 52% 30%; }
-html:not(.dark) .avatar-img { mix-blend-mode: multiply; }
-@media (min-width: 901px) { .hero-visual .avatar--lg { aspect-ratio: 5 / 5.4; border-radius: 30px; } }
-@media (max-width: 720px) { .avatar--lg:has(.avatar-img) { width: min(100%, 300px); border-width: 8px; } }
+.avatar-img { object-fit: contain; }
+
 
 /* Silk canvas fades in so there is never a black flash before the first frame */
 .silk canvas { animation: silk-in 1.2s .25s ease both; }
 @keyframes silk-in { from { opacity: 0; } to { opacity: 1; } }
+
+
+
+/* ───────── Rotating headline & data-driven stats ───────── */
+.hero .h1.rotator { max-width: none; }
+.rotator-lead { display: block; }
+.rotator-stack { display: grid; }
+.rotator-word { grid-area: 1 / 1; color: var(--muted); opacity: 0; transform: translateY(.35em); filter: blur(6px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1), filter .6s ease; }
+.rotator-word.is-active { opacity: 1; transform: none; filter: none; }
+.stats { grid-template-columns: repeat(var(--cols, 3), 1fr); }
+@media (max-width: 900px) {
+  .stats { grid-template-columns: 1fr; }
+  .stat, .stat:nth-child(2) { border-right: 0; border-bottom: 1px solid var(--line); }
+  .stat:last-child { border-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .rotator-word { transition: none; } }
+
+@media (min-width: 901px) and (max-width: 1100px) { .stat { padding: 22px 20px; } .stat span { font-size: .8rem; } }
+@media (max-width: 900px) and (min-width: 481px) { .stats { grid-template-columns: repeat(2, 1fr); } .stat, .stat:nth-child(2) { border-bottom: 1px solid var(--line); } .stat:nth-child(odd) { border-right: 1px solid var(--line); } .stat:nth-child(even) { border-right: 0; } .stat:nth-last-child(-n + 2) { border-bottom: 0; } }
+
+.hero .h1.rotator { font-size: clamp(2.2rem, 4.2vw, 3.8rem); }
+.rotator-lead { text-wrap: balance; }
 
 /* ───────── Frameless cutout portrait: sits directly on the page background ───────── */
 .hero-visual .avatar--lg:has(.avatar-img),

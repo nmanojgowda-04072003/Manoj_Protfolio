@@ -1,10 +1,9 @@
-import { Mail } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import type { ReactNode } from "react";
-
 import { ContactCardCtas } from "./contact-card-ctas";
 import { FadeIn } from "@/components/ui/motion-primitives";
+import Image from "next/image";
+import Link from "next/link";
+import { Mail } from "lucide-react";
+import type { ReactNode } from "react";
 import { ShaderFlow } from "../shaders/shader-flow";
 
 const CARD_FADE_MASK =
@@ -59,7 +58,7 @@ export function ContactCard(): ReactNode {
                 </div>
                 <div className="flex flex-col items-center gap-1 text-center">
                   <p className="text-[13px] tracking-tight text-foreground/70">
-                    2026 &copy; Built with Next.js
+                    2026 &copy;
                   </p>
                   <p className="text-[12px] tracking-tight text-foreground/45">
                     By Manoj Gowda N
