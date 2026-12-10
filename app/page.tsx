@@ -33,7 +33,7 @@ export default function HomePage() {
             <a className="icon-btn" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17} /></a>
           </div>
         </div>
-        <div className="hero-visual"><Avatar /></div>
+        <div className="hero-visual"><Avatar demo /></div>
       </section>
 
       <section className="stats" aria-label="Highlights" style={{ ["--cols" as string]: stats.length }}>

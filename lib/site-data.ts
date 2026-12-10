@@ -25,7 +25,8 @@ export const profile = {
 ],
   intro: "React frontends, Node.js services and real-time systems, from architecture to deployment.",
   available: "Open to new opportunities",
-  photo: "/profile-cutout.png", // transparent-background portrait in /public
+  photo: "/profile-cutout.png", // transparent-background sketch portrait in /public
+  photoColor: "/profile-color.webp", // original color photo, revealed around the cursor / finger
   email: "nmanojgowda47@gmail.com",
   resume: "/manoj-gowda-resume.pdf",
   linkedin: "https://linkedin.com/in/manoj-gowda-n",

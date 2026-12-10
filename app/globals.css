@@ -352,3 +352,21 @@ html.dark .backdrop { opacity: .5; }
 .hero-visual:has(.avatar-img) { justify-items: center; align-self: end; }
 @media (max-width: 900px) { .hero-visual .avatar--lg:has(.avatar-img), .avatar--lg:has(.avatar-img) { width: min(100%, 460px); } .hero-visual:has(.avatar-img) { order: -1; justify-items: center; } }
 @media (max-width: 720px) { .avatar--lg:has(.avatar-img) { width: min(100%, 340px); border-width: 0; } }
+
+/* ───────── Cursor-reactive effects ───────── */
+/* Soft ambient glow: only transform + opacity change, so it stays on the compositor. */
+.spotlight { position: fixed; top: 0; left: 0; width: 1300px; height: 1300px; z-index: -5; pointer-events: none; opacity: 0; will-change: transform, opacity;
+  background: radial-gradient(closest-side, rgba(86, 140, 255, 0.30), rgba(140, 110, 255, 0.15) 38%, rgba(255, 150, 120, 0.07) 62%, transparent 100%); }
+html:not(.dark) .spotlight { background: radial-gradient(closest-side, rgba(70, 120, 255, 0.26), rgba(130, 100, 255, 0.12) 38%, rgba(255, 140, 110, 0.07) 62%, transparent 100%); }
+
+/* Surfaces are slightly translucent so the glow tints them for free (no per-frame repaint). */
+.card, .project-card, .stats, .cta { background: color-mix(in srgb, var(--surface) 76%, transparent); }
+
+/* Portrait: a small layer with a STATIC radial mask is moved by transform; the photo inside moves the other way. */
+.portrait { touch-action: pan-y; }
+.portrait-fade { position: absolute; inset: 0; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 99%); mask-image: linear-gradient(to bottom, #000 78%, transparent 99%); }
+.portrait-clip { position: absolute; top: 0; left: 0; overflow: hidden; opacity: 0; will-change: transform, opacity;
+  -webkit-mask-image: radial-gradient(circle closest-side at 50% 50%, #000 0%, #000 42%, rgba(0,0,0,.6) 64%, rgba(0,0,0,.2) 85%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side at 50% 50%, #000 0%, #000 42%, rgba(0,0,0,.6) 64%, rgba(0,0,0,.2) 85%, transparent 100%); }
+.portrait-inner { position: absolute; top: 0; left: 0; will-change: transform; }
+.portrait-color-img { object-fit: contain; object-position: center bottom; }
